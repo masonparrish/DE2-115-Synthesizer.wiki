@@ -34,8 +34,10 @@ One way to produce notes would be to store a recording of a sound and simply pla
 ## Metronome
 With the metronome needle, we wanted to stick with the idea of inverting certain pixels to draw white things on black background and vice verso, but we couldn't do what we were doing to highlight the other menu items because the needle isn't rectangular.  To work around this, we loaded more ROMs with .txt files, and these ROMs held the addresses of the screen for each pixel to be inverted in every position of the needle.  In other words, the first ROM's 1st address held the value (640*row + col) of the first pixel in the needle in it's first position.  When the ROM reading out the larger iage reached an addressed that was up next in the metronome ROM, a signal would be sent to invert that pixel and the address for the metronome ROM would be incremented.  The ROM that was being used depended on the state of the machine, which would simply run in a loop.  It switches states when a timer reaches a threshold that is dependant on the BPM set by the Menu.  One thing to note is that there was enough of a delay involved thrughout the process that the VGA would move past the metronome ROM and throw them out of sync, causing only a small portion of the needle-space to be inverted.  We were able to circumvent this by running this state machine on the 50MHz clock, which is twice as fast as the VGA clock. 
 
-
-
+![](https://i.postimg.cc/y8QBGXm2/IMG-20181214-122710.jpg)
+                                                Menu withought major reading.
+![](https://i.postimg.cc/zv6KpRdh/IMG-20181214-121748.jpg)
+                                                        Full menu
  
 
 
