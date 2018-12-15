@@ -26,7 +26,7 @@ Firstly, to get the timing signals right, we referenced the page mentioned above
 We took a different approach to drawing on the screen than most.  Because we wanted to have a menu with words and images, the method of just assigning a color to a rectangular region.  Instead, we drew out menu in a 640 x 480 .jpeg in MS Paint, and used a matlab script to convert the  image into a large (301200 x 1) matrix containing the value of each pixel.  This .txt file with the list of pixel values was loaded into a ROM.  The first design choice we made about the display was that we were only going to use black and white, just like a piano.  This meant that the memory only needed to hold a single bit of information; either the red, green, and blue values are all one, or all zero.  The ROM ran on the same clock as the VGA and on every clock tick, the address register would increase by one until it got to the end of the memory.  This meant that as the VGA moved from one pixel to the next, the ROM would move on to the next address and they were always in sync.  The value from the ROM would be sent to the RGB values for the VGA and in that way we were able to display any black and white image loaded into the memory.
 [image of menu]
 The next step after the image of the menu was displayed was to be able to select different regions.  Since the image is only black and white, all we had to do was invert the result from the ROM for given zones.  For this we created four registers that held the horizontal and vertical ranges of the 'inversion zones.'  Then we had if states checking if the Xcounter and Ycounter registers given by the vga time generator were in this range, and inverted the signal from the ROM.
-![](https://imgur.com/a/0ECaCXW)
+![](https://i.postimg.cc/y8QBGXm2/IMG-20181214-122710.jpg
 ## Menu Finite State Machine
 The menu navigation was controlled by a finite state machine.  The FSM moved from state to state based on inputs from the PS/2 keyboard, and had a separate state for each option on the menu (13 states total).  In each state, the register describing the inversion zone was set to gighlight the appropriate section, certain outout signals such as demoenable or instr_select would be set, or the screen would be changed to a different display.  One thing to note is that this state machine had to be run on a significantly slower clock so it can be interactable on human scales.
 ## Creating the sounds / chords.
@@ -34,8 +34,6 @@ One way to produce notes would be to store a recording of a sound and simply pla
 ## Metronome
 With the metronome needle, we wanted to stick with the idea of inverting certain pixels to draw white things on black background and vice verso, but we couldn't do what we were doing to highlight the other menu items because the needle isn't rectangular.  To work around this, we loaded more ROMs with .txt files, and these ROMs held the addresses of the screen for each pixel to be inverted in every position of the needle.  In other words, the first ROM's 1st address held the value (640*row + col) of the first pixel in the needle in it's first position.  When the ROM reading out the larger iage reached an addressed that was up next in the metronome ROM, a signal would be sent to invert that pixel and the address for the metronome ROM would be incremented.  The ROM that was being used depended on the state of the machine, which would simply run in a loop.  It switches states when a timer reaches a threshold that is dependant on the BPM set by the Menu.  One thing to note is that there was enough of a delay involved throughout the process that the VGA would move past the metronome ROM and throw them out of sync, causing only a small portion of the needle-space to be inverted.  We were able to circumvent this by running this state machine on the 50MHz clock, which is twice as fast as the VGA clock. 
 
-![](https://i.postimg.cc/y8QBGXm2/IMG-20181214-122710.jpg)
-                                                Menu without full reading.
 ![](https://i.postimg.cc/zv6KpRdh/IMG-20181214-121748.jpg)
                                                         Full menu
  
@@ -59,5 +57,5 @@ Overall, we had a really rough start, but we were glad that our effort finally p
 
 
 # Citations
-To set up the clock and various signals to control the VGA output(hsync, h front porch, h back porch etc, we referenced this page.
+To set up the clock and various signals to control the VGA output(hsync, h front porch, h back porch etc,) we referenced this page.
 https://timetoexplore.net/blog/video-timings-vga-720p-1080p
